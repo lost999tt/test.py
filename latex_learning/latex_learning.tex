@@ -1,0 +1,260 @@
+\documentclass[UTF8]{ctexart}   % 设置文章类型，UTF8 表示中文编码
+% 主要文章类型ctexart:允许中文   article:不允许中文
+
+%% 导言区
+% 插入宏包
+\usepackage{graphicx}    % 插入图片
+\usepackage{geometry}    % 设置页边距
+\usepackage{lipsum}      % 生成虚拟文本
+\usepackage{fancyhdr}    % 设置页眉页脚
+\usepackage{lastpage}    % 获取文档总页数，LastPage
+\usepackage{booktabs}    % 美化表格、三线表
+\usepackage{multirow}    % 合并单元格
+
+\usepackage{amsmath}
+\usepackage{multirow,amsfonts,amsthm}
+\usepackage{bm}          % 加粗数学符号
+\usepackage{mathrsfs}    % 数学花体字
+
+% 设置文章格式
+\geometry{left=2.5cm, right=2.5cm, top=2cm, bottom=2cm}
+%         左边距       右边距        上边距    下边距
+\pagestyle{fancy}   % 使用 fancyhdr 设置页眉页脚
+\setlength{\headheight}{13pt}  % 避免页眉高度警告
+\fancyhf{}          % 清空默认设置
+\lhead{\LaTeX{}学习}  % 左页眉
+\rhead{2026年}      % 右页眉   默认首页不显示
+\cfoot{第 \thepage 页（共 \pageref{LastPage} 页）}    % 页脚显示页码
+
+
+% 信息栏
+\title{LaTeX测试文本}
+\author{他的城·她的巷}
+% 修改：下划线 _ 在 LaTeX 中要写成 \_
+\date{\today}  % 使用当前日期
+
+
+\begin{document}  %文本环境
+%% 正文区
+
+\maketitle   % 修改：显示标题、作者和日期
+
+\newpage   % 新的一页
+
+\tableofcontents   % 生成目录
+\newpage
+
+\section{Introduction}  %  章节标题
+\subsection{虚拟文本}  %  子章节标题
+
+\lipsum[1-8]   % 生成虚拟文本
+
+\subsection{实际文本}
+
+\subsubsection{直接换行}
+你好，欢迎来到LaTeX的世界！这是一个强大的排版系统，
+特别适合学术论文、技术文档和书籍的编写。通过使用\LaTeX{}，
+你可以轻松地创建专业的文档，控制布局和格式，并且能够处理复杂的数学公式。
+
+\subsubsection{斜杠换行}
+换行需要使用两个反斜杠\\或者空行来实现。
+
+\subsubsection{加粗文本、斜体、下划线}
+\textbf{加粗文本}可以使用\textbf{命令}来实现
+\underline{\textit{斜体文本}加下划线}
+
+\subsubsection{列表}
+
+\begin{enumerate}   % 有序列表
+    \item 项目1
+    \item 项目2
+    \item 项目3
+\end{enumerate}
+有序列表和无序列表可以使用enumerate和itemize环境来创建。
+\begin{itemize}   % 无序列表
+    \item \lipsum[1-1]
+    \item \lipsum[1-1]
+    \item \lipsum[1-1]
+\end{itemize}
+
+\subsubsection{插入图片}
+需要先将图片文件放在与.tex文件相同的目录下，
+然后使用includegraphics命令插入图片。
+
+\begin{figure}[ht] % h表示这里插入图片，t表示顶部，b表示底部，p表示独立一页
+    \centering  % 居中
+    \includegraphics[width=0.2\textwidth]{20240507114359515.jpg}
+    \caption{芙宁娜}   % 设置标题
+    \label{a}   % 设置标签
+\end{figure}
+
+图 \eqref{a} 是芙宁娜，使用eqref\{\}方法引用图片标签label\{\}，表格引用方法相同。
+
+并列图片
+\begin{figure}[ht]
+    \begin{minipage}{0.48\textwidth}
+        \centering  % 居中
+        \includegraphics[width=0.8\textwidth]{117191478_p0.png}
+        \caption{小小}   % 设置标题
+    \end{minipage}
+    \begin{minipage}{0.48\textwidth}
+        \centering  % 居中
+        \includegraphics[width=0.8\textwidth]{GfJvp5pboAEriZn_scale.jpeg}
+        \caption{晓晓}   % 设置标题
+    \end{minipage}
+\end{figure}
+
+\subsubsection{插入表格}
+
+\textbf{普通表格}
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{|c|c|c|} % c,l,r分别表示居中、左对齐、右对齐，|表示竖线
+        \hline
+        姓名 & 年龄 & 性别 \\ % &表示列分隔，\\表示行结束
+        \hline
+        张三 & 25 & 男 \\
+        \hline
+        李四 & 30 & 女 \\
+        \hline
+        王五 & 28 & 男 \\
+        \hline
+    \end{tabular}
+    \caption{简单的表格示例}
+\end{table}
+
+\textbf{合并单元格}
+
+使用网站在线编辑表格，导出LaTex代码使用。
+网址：https://www.tablesgenerator.com/
+合并单元格需要导入宏包usepackage{multirow}
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{|lccc|}
+        \hline
+        \multicolumn{1}{|l|}{\multirow{2}{*}{一}} & \multicolumn{2}{c|}{二}                                            & 三          \\ \cline{2-4} 
+        \multicolumn{1}{|l|}{}                   & \multicolumn{1}{c|}{\textbf{四}} & \multicolumn{1}{c|}{\textbf{五}} & \textbf{六} \\ \hline
+        \multicolumn{4}{|c|}{\textit{七}}                                                                                          \\ \hline
+    \end{tabular}
+    \caption{合并单元格示例}
+\end{table}
+
+\textbf{三线表}
+
+是指表格中只有三条横线：
+顶部横线、中部横线和底部横线。
+使用booktabs宏包可以轻松创建三线表。
+
+三线表更简洁、专业，特别适合论文、实验报告、学术文档。
+一般不建议在三线表里用竖线 |，也不建议频繁用 hline。
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{ccc} % c,l,r分别表示居中、左对齐、右对齐，|表示竖线
+        \toprule  % 顶部横线
+        \hspace{2cm}物理符号\hspace{2cm} & \hspace{2cm}物理意义\hspace{2cm}  \\ % &表示列分隔，\\表示行结束
+        \midrule  % 中部横线
+        V & 电压  \\
+        I & 电流  \\
+        R & 电阻  \\
+        B & 磁感应强度 \\
+        \bottomrule  % 底部横线
+    \end{tabular}
+    \caption{三线表示例}
+\end{table}
+
+\textbf{空格代码}
+
+空格代码可以用来调整文本之间的距离。
+可以用来调整表格中的内容位置，或者在文本中增加空白。
+表格文本居中时，必须在文本两侧添加空格代码，否则会紧贴边框。
+一 \ 二 \, 三 \; 四\quad 五 \qquad 六 \hspace{5cm} 七
+
+\section{数学公式}
+
+\textbf{行内公式}：$E=mc^2$，这是爱因斯坦的质能方程，行内公式不支持中文。
+行内打出分式时，字体大小不一致，使用displaystyle解决,
+或者使用dfrac命令，行内公式会自动调整字体大小。
+如$\dfrac{1}{2}+1=\dfrac{3}{2}$。
+
+\textbf{外显公式}：汽油发动机使用外特性的$T_q$-n曲线的拟合公式
+\begin{equation*}   % 加*表示不编号
+T_q=-19.313+295.27(\frac{n}{1000})-
+165.44(\frac{n}{1000})^2+40.874(\frac{n}{1000})^3-
+3.8445(\frac{n}{1000})^4
+\end{equation*}
+
+数学公式排版举例。
+\begin{enumerate}
+    \item 基本不等式：$\forall a_1,a_2,\cdots,a_n$，有
+    \begin{equation*}
+        \frac{a_1+a_2+\cdots +a_n}{n}\geq\sqrt[n]{a_1a_2\cdots a_n}
+    \end{equation*}
+    当且仅当$a_1=a_2=\cdots =a_n$时等号成立。
+
+    \item Vondermonde行列式：
+    \begin{equation*}
+        |\bm{A}|=
+        \begin{vmatrix}
+        1 & 1 & \cdots & 1 \\
+        a_1 & a_2 & \cdots & a_n \\
+        a_1^2 & a_2^2 & \cdots & a_n^2 \\
+        \vdots & \vdots & \ddots & \vdots \\
+        a_1^{n-1} & a_2^{n-1} & \cdots & a_n^{n-1}
+        \end{vmatrix}
+        =\prod_{1\leq j<i\leq n}(a_i-a_j).
+    \end{equation*}
+
+    \item 定积分的定义：设 $f$ 是定义在$[a,b]$的函数，$J$ 是一个确定的实数。
+    若 $\forall \varepsilon >0$，$\exists \delta >0$ ，使得对$[a,b]$的任何
+    分割$T$以及任意介点集$\{\xi_i\}$，只要$\|T\|<\delta$，就有
+    \begin{equation*}
+        \left|\sum_{i=1}^{n}f(\xi_i)\Delta x_i-J \right|<\varepsilon,
+    \end{equation*}
+    则称$f$在$[a,b]$上 Riemann 可积，称$J$为$f$在$[a,b]$上的定积分，记作
+    \begin{equation*}
+        J=\int_a^bf(x) \mathrm{d}x.   % 微分号d需要直立，用mathrm方法
+    \end{equation*}
+    即
+    \begin{equation*}
+        J=\lim_{\|T\| \to 0}\sum_{i=1}^{n}f(\xi_i)\Delta x_i
+        =\int_a^bf(x)\mathrm{d}x.
+    \end{equation*}
+
+    \item 线性变换的定义：数域 $P$ 上的线性空间 $V$ 的一个变换 $\mathscr{A}$
+    称为\textbf{线性变换},如果 $\forall \bm\alpha,\bm\beta \in V,k\in P$ ，都有
+    \begin{equation*}
+        \mathscr{A}(\bm\alpha+\bm\beta)=\mathscr{A}(\bm\alpha)+\mathscr{A}(\bm\beta),
+        \mathscr{A}(k\bm\alpha)=k\mathscr{A}(\bm\alpha)\,.
+    \end{equation*}
+
+    \item 设 $\mathbb{R}^3$ 中的点$A(1,0,-1)$ 和 $B(0,-2,1)$ ，
+    则$\overrightarrow{AB}=\begin{pmatrix}
+    -1 \\
+    -2 \\
+    2 
+    \end{pmatrix}$\,.
+
+    \item 设函数
+    \begin{equation*}
+        f(x)=
+        \begin{cases}   % 大括号环境
+            x\sin\dfrac{1}{x} & x\neq 0\,, \\   % &符实现元素对齐
+            0 & x=0\,.
+        \end{cases}
+    \end{equation*}
+    由于 $\displaystyle\lim_{x\to 0} x\sin\frac{1}{x}=0=f(0)$ ，故 $f$ 在 $x=0$ 处连续，
+    但连续不一定可导，下面我们证明 $f$ 在\\[4pt]
+    $x=0$ 处不可导。
+
+    由于
+    \begin{equation}\label{b}
+        \lim_{\Delta x\to 0}\frac{f(0+\Delta x)-f(0)}{\Delta x}
+        =\lim_{x\to 0}\sin\frac{1}{\Delta x}
+    \end{equation}
+    此极限不存在，故 $f^\prime(0)$ 不存在，及 $f$ 在 $x=0$ 处不可导。
+
+\end{enumerate}  % 有序列表结束
+
+引用公式 \eqref{b} 需要去掉环境*号，在环境后面加label\{\}。
+
+\end{document}   % 文本结束
