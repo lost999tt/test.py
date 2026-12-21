@@ -4,7 +4,7 @@
 
 # [test.py · Python 学习笔记][repo]
 
-从第一行 Python 到用 PyTorch 搭建神经网络
+Python、数据分析与深度学习学习笔记
 
 **[笔记索引](#notes)**　·　[图表手记](#plots)　·　[深度学习](#torch)　·　[本地运行](#run)　·　[纠错反馈][issues]
 
@@ -24,7 +24,7 @@
 
 ## 📚 笔记索引
 
-我把平时写的语法速查、听课笔记和课程实验都放在了这里。大部分是 Jupyter Notebook，代码和当时跑出来的结果保存在一起。
+Python 学习笔记与实验记录，涵盖编程基础、数据分析与可视化、机器学习、PyTorch 深度学习及 OpenCV。笔记以 Jupyter Notebook 为主，保留代码和运行结果。
 
 **🐍 Python 基础**　 [容器与字符串](./python编程基础/Python容器与字符串速查.ipynb) · [面向对象](./python编程基础/面向对象编程.ipynb) · [文件与路径](./深度学习/os模块.ipynb)
 
